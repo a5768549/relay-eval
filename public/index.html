@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Eval — 多線路中轉站評測</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">RE</div>
+    <div>
+      <h1>Relay Eval</h1>
+      <p class="sub">多線路中轉評測 · 思考 · 緩存 · 計費 · SSE 串流 · Tool Calling</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="status" class="status" data-state="idle">待機</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── 設定 ── -->
+  <section class="card">
+    <div class="card-head">
+      <h2>目標線路（支援單站或多線路並排對照）</h2>
+      <div class="head-actions">
+        <span class="hint">金鑰僅存記憶體，不寫入磁碟、不進報告</span>
+        <button id="addRelay" type="button" class="ghost small">＋新增對照線路</button>
+      </div>
+    </div>
+
+    <div id="relayList" class="relay-list"></div>
+
+    <div class="options">
+      <label class="check"><input id="f-anthropic" type="checkbox"> anthropic</label>
+      <label class="check"><input id="f-openai" type="checkbox"> openai</label>
+      <label class="check"><input id="f-responses" type="checkbox"> responses</label>
+      <label class="check"><input id="f-gemini" type="checkbox"> gemini</label>
+      <span class="hint" title="全部不勾選時，會依各線路模型家族自動探測對應協議">（全不勾＝自動）</span>
+      <span class="divider"></span>
+      <label class="check"><input id="f-quick" type="checkbox"> 快速模式</label>
+      <label class="inline">重複 <input id="f-repeats" type="number" min="2" max="12" value="6"></label>
+      <label class="inline">呼叫上限 <input id="f-maxcalls" type="number" min="15" max="300" value="110"></label>
+      <label class="inline">併發 <input id="f-concurrency" type="number" min="1" max="6" value="2"></label>
+    </div>
+
+    <div class="actions">
+      <button id="run" class="primary">執行評測</button>
+      <button id="abort" class="danger" disabled>中止</button>
+      <span id="estimate" class="hint"></span>
+    </div>
+  </section>
+
+  <!-- ── 進度 ── -->
+  <section class="card" id="progressCard" hidden>
+    <div class="card-head">
+      <h2>執行進度</h2>
+      <span id="runMeta" class="hint"></span>
+    </div>
+    <ul id="steps" class="steps"></ul>
+    <div id="logLines" class="loglines"></div>
+  </section>
+
+  <!-- ── 多線路對照與優先級建議 ── -->
+  <section class="card" id="compareCard" hidden>
+    <div class="card-head">
+      <h2>多線路對照與優先級建議</h2>
+      <div class="head-actions" id="compareDownloads"></div>
+    </div>
+    <div id="compareBody"></div>
+    <div id="insightsBody" class="insights-box" hidden></div>
+  </section>
+
+  <!-- ── 單站明細結果 ── -->
+  <section class="card" id="resultCard" hidden>
+    <div class="card-head">
+      <h2>線路明細</h2>
+      <div class="head-actions" id="downloads"></div>
+    </div>
+
+    <div id="relayTabs" class="relay-tabs" hidden></div>
+
+    <div class="scoreline">
+      <div class="ring" id="ring" style="--p:0;--c:#6ea8fe">
+        <div class="ring-inner">
+          <span id="totalScore">—</span>
+          <small>總分</small>
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="grade" id="grade">—</div>
+        <p id="verdictText"></p>
+        <p class="hint" id="runStats"></p>
+      </div>
+    </div>
+
+    <div id="tests" class="tests"></div>
+  </section>
+
+  <!-- ── 歷史 ── -->
+  <section class="card" id="historyCard">
+    <div class="card-head">
+      <h2>歷史</h2>
+      <button id="clearHistory" class="ghost small">清空</button>
+    </div>
+    <div id="historyBody" class="history-body">
+      <p class="empty">尚無紀錄</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>relay-eval</span>
+  <span class="dim">·</span>
+  <span class="dim">八項測試 · 0–100 分 · A ≥ 85</span>
+  <span class="dim">·</span>
+  <span class="dim" id="footVersion">v—</span>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

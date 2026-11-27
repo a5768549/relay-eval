@@ -1,0 +1,52 @@
+{
+  "defaults": {
+    "timeoutMs": 180000,
+    "maxCalls": 110,
+    "repeats": 4
+  },
+  "relays": [
+    {
+      "name": "Official-Anthropic",
+      "base": "https://api.anthropic.com",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "family": "claude",
+      "baseline": true,
+      "protocols": ["anthropic"],
+      "models": {
+        "main": "claude-sonnet-5-5",
+        "strong": "claude-opus-5-5"
+      }
+    },
+    {
+      "name": "Wanyra-Claude",
+      "base": "https://api.star1age.cn",
+      "keyEnv": "WANYRA_API_KEY",
+      "family": "claude",
+      "protocols": ["openai"],
+      "models": {
+        "main": "star1age-claude-sonnet-5.5",
+        "strong": "star1age-claude-opus-5.5"
+      }
+    },
+    {
+      "name": "Wanyra-GPT",
+      "base": "https://api.star1age.cn",
+      "keyEnv": "WANYRA_API_KEY",
+      "family": "gpt",
+      "protocols": ["openai"],
+      "models": {
+        "main": "star1age-gpt-6.2-sol"
+      }
+    },
+    {
+      "name": "Wanyra-Gemini",
+      "base": "https://api.star1age.cn",
+      "keyEnv": "WANYRA_API_KEY",
+      "family": "gemini",
+      "protocols": ["openai"],
+      "models": {
+        "main": "star1age-gemini-4-neon"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "timeoutMs": 180000,
+    "maxCalls": 90,
+    "repeats": 4
+  },
+  "relays": [
+    {
+      "name": "official-anthropic",
+      "base": "https://api.anthropic.com",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "family": "claude",
+      "baseline": true,
+      "protocols": ["anthropic"],
+      "models": {
+        "main": "claude-sonnet-5-5",
+        "strong": "claude-opus-5-5"
+      }
+    },
+    {
+      "name": "my-relay-claude",
+      "base": "https://your-relay.example.com",
+      "keyEnv": "MY_RELAY_API_KEY",
+      "family": "claude",
+      "protocols": ["anthropic", "openai"],
+      "models": {
+        "main": "claude-sonnet-5-5",
+        "strong": "claude-opus-5-5"
+      }
+    }
+  ]
+}
